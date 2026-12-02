@@ -64,7 +64,7 @@ object PortalUtils {
 
 		val lookup = SQLite.getOtherPortal(PortalPos(portal.x, portal.y, portal.z, worldName(player.level())))
 		if (lookup == null) {
-			LOGGER.info("Destination was null, skipping teleport")
+			LOGGER.info(String.format("%s destination was null at %d %d %d %s", player.name.string, location.x, location.y, location.z, worldName(player.level())))
 			return
 		}
 
@@ -80,7 +80,7 @@ object PortalUtils {
 		}
 		val destPos = lookup.destination.toBlockPos()
 		if (!PortalCheck.isValidPortal(destinationLevel, destPos)) {
-			LOGGER.info("Destination portal frame is missing.")
+			LOGGER.info("${player.name.string} destination portal frame is missing.")
 			SQLite.deletePortalPair(lookup)
 			return
 		}
@@ -89,7 +89,7 @@ object PortalUtils {
 		val portalUsers = SQLite.getPortalUsers(lookup.a)
 		if (!portalUsers.contains(player.uuid) && player.gameMode() == GameType.SURVIVAL) {
 			SQLite.addPortalUser(lookup.a, lookup.b, player.uuid)
-			LOGGER.info("First use of this portal by " + player.name.string)
+			LOGGER.info(String.format("%s just used a portal for the first time at '%d %d %d %s'", player.name.string, portal.x, portal.y, portal.z, portal.world))
 			val playedTicks = server.playerList.getPlayerStats(player)
 				.getValue(Stats.CUSTOM.get(Stats.PLAY_TIME))
 			val playedHours = playedTicks / 72000.0
@@ -115,7 +115,9 @@ object PortalUtils {
 			}
 		}
 
-		LOGGER.info("Portal teleporting...")
+		LOGGER.info(String.format("Portal teleporting %s from '%d %d %d %s' to '%d %d %d %s'", 
+			player.name.string, portal.x, portal.y, portal.z, portal.world,
+			lookup.destination.x, lookup.destination.y, lookup.destination.z, lookup.destination.world))
 
 		val differentWorld = portal.world != lookup.destination.world
 		val safeLocation: Triple<Double, Double, Double>
@@ -167,8 +169,8 @@ object PortalUtils {
 		val height = playerBB.getYsize()
 
 		var simulatedBB = AABB(
-			startX + 0.5 + widthX, startY + height, startZ + 0.5 + widthZ,
-			startX + 0.5 - widthX, startY.toDouble(), startZ + 0.5 - widthZ
+			startX + 0.5 - widthX, startY.toDouble(), startZ + 0.5 - widthZ,
+			startX + 0.5 + widthX, startY + height, startZ + 0.5 + widthZ
 		)
 
 		var verticalGap = 0.0
@@ -176,24 +178,37 @@ object PortalUtils {
 		for (y in startY until level.maxY) {
 			val pos = BlockPos(startX, y, startZ)
 			val shape = level.getBlockState(pos).getCollisionShape(level, pos)
-			if (!shape.isEmpty()) {
-				var optMaxY = Double.NaN
-				for (aabb in shape.toAabbs()) {
-					val shifted = aabb.move(startX.toDouble(), y.toDouble(), startZ.toDouble())
-					if (shifted.intersects(simulatedBB)) {
-						optMaxY = max(optMaxY, shifted.maxY)
+			
+			if (shape.isEmpty()) {
+				verticalGap += 1.0
+				if (verticalGap >= height) break
+				continue
+			}
+
+			var optMaxY = Double.NaN
+			val aabbs = shape.toAabbs()
+			for (aabb in aabbs) {
+				val shifted = aabb.move(startX.toDouble(), y.toDouble(), startZ.toDouble())
+				
+				val overlapX = (shifted.minX < simulatedBB.maxX && shifted.maxX > simulatedBB.minX)
+				val overlapY = (shifted.minY < simulatedBB.maxY && shifted.maxY > simulatedBB.minY)
+				val overlapZ = (shifted.minZ < simulatedBB.maxZ && shifted.maxZ > simulatedBB.minZ)
+				
+				if (overlapX && overlapY && overlapZ) {
+					if (optMaxY.isNaN() || shifted.maxY > optMaxY) {
+						optMaxY = shifted.maxY
 					}
 				}
-				if (!optMaxY.isNaN()) {
-					verticalGap = 0.0
-					simulatedBB = simulatedBB.move(0.0, optMaxY - simulatedBB.minY, 0.0)
-					continue
-				}
 			}
-			verticalGap += 1
-			if (verticalGap >= height) {
-				break
+			
+			if (!optMaxY.isNaN()) {
+				verticalGap = 0.0
+				simulatedBB = simulatedBB.move(0.0, optMaxY - simulatedBB.minY, 0.0)
+				continue
 			}
+
+			verticalGap += 1.0
+			if (verticalGap >= height) break
 		}
 
 		return Triple(startX + 0.5, simulatedBB.minY, startZ + 0.5)
@@ -322,7 +337,7 @@ object PortalUtils {
 		configFile.writeText(sb.toString())
 
 		this.teleportableEntities = teleportable
-		LOGGER.info("Loaded " + teleportable.size + " teleportable entities, " + PortalBlocks.PORTAL_WORLDS.size + " allowed worlds.")
+		LOGGER.info("Loaded " + teleportable.size + " teleportable entities.")
 	}
 
 	/**

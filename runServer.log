@@ -1,0 +1,104 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/java-openjdk/truststore.p12 -Djavax.net.ssl.trustStoreType=PKCS12 -Djavax.net.ssl.trustStorePassword=changeit
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as configuration cache cannot be reused because file 'build.gradle.kts' has changed.
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources UP-TO-DATE
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch UP-TO-DATE
+> Task :compileKotlin
+> Task :compileJava
+> Task :classes
+
+> Task :runServer
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/java-openjdk/truststore.p12 -Djavax.net.ssl.trustStoreType=PKCS12 -Djavax.net.ssl.trustStorePassword=changeit
+[00:47:23] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.3 with Fabric Loader 0.20.1
+[00:47:23] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[00:47:23] [main/INFO] (FabricLoader) Loading 59 mods:
+	- fabric-advancement-api-v1 1.0.2+38c7a2d55d
+	- fabric-api 0.167.0+26.3
+	- fabric-api-base 2.0.7+fcdff87f5d
+	- fabric-api-lookup-api-v1 2.0.25+3434d6d95d
+	- fabric-biome-api-v1 20.2.1+423307765d
+	- fabric-block-api-v1 3.1.1+0ae6f9115d
+	- fabric-block-getter-api-v2 2.0.10+3434d6d95d
+	- fabric-command-api-v2 3.1.3+fcdff87f5d
+	- fabric-content-registries-v0 15.0.8+74ed1ea55d
+	- fabric-convention-tags-v2 4.10.6+187b64905d
+	- fabric-crash-report-info-v1 1.0.8+fcdff87f5d
+	- fabric-creative-tab-api-v1 5.0.23+fcdff87f5d
+	- fabric-data-attachment-api-v1 2.2.36+af2d4d095d
+	- fabric-data-generation-api-v1 27.4.4+187b64905d
+	- fabric-debug-api-v1 1.0.6+5af7744b5d
+	- fabric-dimensions-v1 5.1.21+5af7744b5d
+	- fabric-entity-events-v1 6.0.5+3434d6d95d
+	- fabric-events-interaction-v0 5.3.11+b9b88df45d
+	- fabric-game-rule-api-v1 4.0.11+3434d6d95d
+	- fabric-gametest-api-v1 4.0.37+3434d6d95d
+	- fabric-item-api-v1 14.8.2+8f511c9f5d
+	- fabric-language-kotlin 1.14.2+kotlin.2.4.21
+	   |-- org_jetbrains_kotlin_kotlin-reflect 2.4.21
+	   |-- org_jetbrains_kotlin_kotlin-stdlib 2.4.21
+	   |-- org_jetbrains_kotlin_kotlin-stdlib-jdk7 2.4.21
+	   |-- org_jetbrains_kotlin_kotlin-stdlib-jdk8 2.4.21
+	   |-- org_jetbrains_kotlinx_atomicfu-jvm 0.33.0
+	   |-- org_jetbrains_kotlinx_kotlinx-coroutines-core-jvm 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-coroutines-jdk8 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-datetime-jvm 0.8.0
+	   |-- org_jetbrains_kotlinx_kotlinx-io-bytestring-jvm 0.9.1
+	   |-- org_jetbrains_kotlinx_kotlinx-io-core-jvm 0.9.1
+	   |-- org_jetbrains_kotlinx_kotlinx-serialization-cbor-jvm 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-serialization-core-jvm 1.11.0
+	   \-- org_jetbrains_kotlinx_kotlinx-serialization-json-jvm 1.11.0
+	- fabric-lifecycle-events-v1 4.1.10+ffef5f675d
+	- fabric-loot-api-v3 4.0.10+4068fd645d
+	- fabric-menu-api-v1 2.0.32+ed66f0a35d
+	- fabric-message-api-v1 7.1.1+3e5b46335d
+	- fabric-mod-protocol-api-v1 1.0.0+35b73b605d
+	- fabric-networking-api-v1 6.4.2+c58129785d
+	- fabric-object-builder-api-v1 24.1.14+e2f63d3e5d
+	- fabric-particles-v1 5.0.29+3434d6d95d
+	- fabric-permission-api-v1 1.0.9+fcdff87f5d
+	- fabric-recipe-api-v1 10.0.13+b9b88df45d
+	- fabric-registry-sync-v0 8.0.6+1ca9f6365d
+	- fabric-rendering-fluids-v1 6.0.7+3434d6d95d
+	- fabric-resource-conditions-api-v1 6.2.2+fd3b1d565d
+	- fabric-resource-loader-v0 3.3.28+4fc5413f5d
+	- fabric-resource-loader-v1 3.1.1+5af7744b5d
+	- fabric-serialization-api-v1 2.0.9+bb0d41e65d
+	- fabric-tag-api-v1 2.1.12+fcdff87f5d
+	- fabric-transfer-api-v1 8.0.28+c8357e785d
+	- fabric-transitive-access-wideners-v1 8.1.18+e2f63d3e5d
+	- fabricloader 0.20.1
+	- fportals 1.0.0
+	- java 27
+	- minecraft 26.3
+	- mixinextras 0.5.5
+[00:47:23] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/melvin/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[00:47:32] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[00:47:32] [main/WARN] (FileUtil) File not found or not readable: /etc/os-release
+[00:47:34] [main/INFO] (Fportals) Database not yet created. Creating ...
+[00:47:34] [main/INFO] (Fportals) Migrating to version 2 ...
+[00:47:34] [main/INFO] (Fportals) Migrating to version 3 ...
+[00:47:34] [main/INFO] (Fportals) Migrating to version 4 ...
+[00:47:34] [main/INFO] (Fportals) Loaded 0 teleportable entities.
+[00:47:34] [main/INFO] (Fportals) Fportals initialized
+[00:47:34] [main/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[00:47:35] [Worker-Main-9/INFO] (Minecraft) Loaded 1866 advancements
+[00:47:35] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 67 new biomes in 739.7 μs
+[00:47:35] [Server thread/INFO] (Minecraft) Starting minecraft server version 26.3
+[00:47:35] [Server thread/INFO] (Minecraft) Loading properties
+[00:47:35] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[00:47:35] [Server thread/INFO] (Minecraft) Generating keypair
+[00:47:35] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25565
+[00:47:35] [Server thread/INFO] (Minecraft) Preparing level "world"
+[00:47:35] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[00:47:35] [Server thread/INFO] (Minecraft) Time elapsed: 10 ms
+[00:47:35] [Server thread/INFO] (Minecraft) Done (0.137s)! For help, type "help"
+[00:47:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[00:47:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[00:47:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether

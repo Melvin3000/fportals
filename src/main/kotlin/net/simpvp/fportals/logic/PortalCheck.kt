@@ -36,9 +36,10 @@ object PortalCheck {
 
 		for (dir in PATH_EASTWEST) {
 			block = block.relative(dir)
-			if (level.getBlockState(block).block !in PortalBlocks.FRAMES
-				|| (broken != null && block == broken)
-			) {
+			val isFrame = level.getBlockState(block).block in PortalBlocks.FRAMES
+			val isBroken = broken != null && block == broken
+			if (DEBUG) println("[fportals-debug] EW check at $block: isFrame=$isFrame, isBroken=$isBroken")
+			if (!isFrame || isBroken) {
 				eastWestValid = false
 				break
 			}
@@ -51,12 +52,15 @@ object PortalCheck {
 		block = portal
 		for (dir in PATH_NORTH_SOUTH) {
 			block = block.relative(dir)
-			if (level.getBlockState(block).block !in PortalBlocks.FRAMES
-				|| (broken != null && block == broken)
-			) {
+			val isFrame = level.getBlockState(block).block in PortalBlocks.FRAMES
+			val isBroken = broken != null && block == broken
+			if (DEBUG) println("[fportals-debug] NS check at $block: isFrame=$isFrame, isBroken=$isBroken")
+			if (!isFrame || isBroken) {
 				return false
 			}
 		}
 		return true
 	}
+
+	private const val DEBUG = true
 }

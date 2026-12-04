@@ -1,41 +1,41 @@
 {
-	"schemaVersion": 1,
-	"id": "fportals",
-	"version": "${version}",
-	"name": "Fportals",
-	"description": "Obsidian frame portals with pressure plates and sneak teleport, ported from the simpvp Spigot Portals plugin.",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/fportals/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			{
-				"value": "net.simpvp.Fportals",
-				"adapter": "kotlin"
-			}
-		],
-		"client": [
-			{
-				"value": "net.simpvp.client.FportalsClient",
-				"adapter": "kotlin"
-			}
-		]
-	},
-	"mixins": [
-		"fportals.mixins.json"
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
-		"java": ">=25",
-		"fabric-api": "*",
-		"fabric-language-kotlin": "*"
-	}
+  "schemaVersion": 1,
+  "id": "fportals",
+  "version": "${version}",
+  "name": "Fportals",
+  "description": "Obsidian frame portals with pressure plates and sneak teleport. A rewrite of the simpvp Spigot Portals plugin for Fabric.",
+  "authors": [
+    "Me!"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/fportals/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "value": "net.simpvp.Fportals",
+        "adapter": "kotlin"
+      }
+    ],
+    "client": [
+      {
+        "value": "net.simpvp.client.FportalsClient",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "mixins": [
+    "fportals.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*"
+  }
 }
